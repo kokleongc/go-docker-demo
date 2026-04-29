@@ -5,8 +5,17 @@ A dummy Go project for the sharing of containerisation on 30 April 2026.
 ## Building
 
 ```sh
+# Build for Windows
 MSYS_NO_PATHCONV=1 podman run --rm -v "$PWD":/usr/src/myapp -w /usr/src/myapp -e GOOS=windows -e GOARCH=amd64 golang:1.26 go build -buildvcs=false -v
+
+# Run on the host (Windows)
 ./go-docker-demo.exe
+
+# Build for Linux
+MSYS_NO_PATHCONV=1 podman run --rm -v "$PWD":/usr/src/myapp -w /usr/src/myapp golang:1.26 go build -buildvcs=false -v
+
+# Run on Linux (container)
+MSYS_NO_PATHCONV=1 podman run --rm -v "$PWD":/usr/src/myapp -w /usr/src/myapp golang:1.26 ./go-docker-demo
 ```
 
 Notes:
